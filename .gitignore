@@ -1,6 +1,6 @@
 target/
+/.allure/
 .idea/
 *.iml
-.vscode/
 .DS_Store
 .env

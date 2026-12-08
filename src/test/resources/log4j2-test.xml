@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT" follow="true">
+            <PatternLayout charset="UTF-8" disableAnsi="${sys:test.log.disableAnsi:-false}"
+                           pattern="[%highlight{%level{WARN=WARNING}}{FATAL=bold red,ERROR=bold red,WARN=bold yellow,INFO=bold blue,DEBUG=cyan,TRACE=white}] %d{HH:mm:ss.SSS} %c{1} - %msg%n%throwable"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="com.example.appium" level="${sys:test.log.level:-info}"/>
+        <Root level="warn">
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+</Configuration>
